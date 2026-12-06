@@ -264,7 +264,12 @@ def normalizar_texto(txt):
 @st.cache_resource
 def cargar_sistema():
     bundle = joblib.load('models/gridload_nacional.joblib')
-    df = pd.read_csv('data/dataset_gridload_nacional_AB.csv')
+    cols = [
+        'Area', 'Fecha', 'Hora_num', 'Dia_Semana', 'Es_Fin_Semana', 'Mes',
+        'Temp_C', 'Humedad_pct', 'Sensacion_Termica_C',
+        'Demanda_1h_antes', 'Demanda_24h_antes', 'Demanda_MWh'
+    ]
+    df = pd.read_csv('data/dataset_gridload_nacional_AB.csv', usecols=cols)
     return bundle, df
 
 @st.cache_data(ttl=600)

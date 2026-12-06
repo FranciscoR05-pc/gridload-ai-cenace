@@ -34,8 +34,7 @@ for area, grupo in df.groupby('Area'):
     
     # Random Forest optimizado en memoria (<15 MB comprimido para GitHub y Render Free Tier)
     clf = RandomForestClassifier(
-        n_estimators=100, max_depth=14, min_samples_leaf=2, random_state=42, n_jobs=-1
-    )
+    n_estimators=30, max_depth=10, min_samples_leaf=3, random_state=42, n_jobs=-1)
     clf.fit(X_train, yc_train)
     yc_pred = clf.predict(X_test)
     
@@ -46,8 +45,8 @@ for area, grupo in df.groupby('Area'):
     
     # Regresor MWh optimizado
     reg = RandomForestRegressor(
-        n_estimators=100, max_depth=14, min_samples_leaf=2, random_state=42, n_jobs=-1
-    )
+    n_estimators=30, max_depth=10, min_samples_leaf=3, random_state=42, n_jobs=-1
+)
     reg.fit(X_train, yr_train)
     yr_pred = reg.predict(X_test)
     
