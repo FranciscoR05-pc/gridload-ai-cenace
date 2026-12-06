@@ -1,0 +1,9 @@
+.venv/
+venv/
+__pycache__/
+*.pyc
+.DS_Store
+models/clf_sobrecarga.joblib
+models/reg_demanda.joblib
+models/metadata.joblib
+data/dataset_gridload_oriental_AB.csv
